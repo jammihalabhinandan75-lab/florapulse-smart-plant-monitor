@@ -4617,6 +4617,7 @@ html, body {
   position: absolute;
   top: 14px;
   right: 14px;
+  z-index: 10;
   background: rgba(255, 255, 255, 0.2) !important;
   color: #fff !important;
   border-color: rgba(255, 255, 255, 0.28) !important;
@@ -4624,6 +4625,18 @@ html, body {
 
 .md-close:hover {
   background: rgba(255, 255, 255, 0.34) !important;
+}
+
+[data-close-modal],
+.sidebar-close {
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+}
+
+[data-close-modal] svg,
+.sidebar-close svg {
+  pointer-events: none;
 }
 
 .md-body {
