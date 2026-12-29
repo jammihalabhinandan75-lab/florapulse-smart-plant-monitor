@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraPulse — Smart Plant Monitoring System</title>
+  <meta name="description" content="Real-time IoT Smart Plant Monitoring System dashboard with live soil moisture, temperature, humidity, sunlight telemetry, and automated irrigation controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AUTH / LOGIN PAGE -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 31C18 31 18 19 29 9C19 9 9 13 8 24C12 24 15.5 22 18 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 31C18 25 14 19 7 15C7 22 11 28 18 31Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="auth-brand-name">FloraPulse</div>
+            <div class="auth-brand-sub">Smart Plant Monitoring</div>
+          </div>
+        </div>
+
+        <div class="auth-hero-copy">
+          <h2>Smart care for <span class="serif-accent">every leaf</span>.</h2>
+          <p>Track soil moisture, temperature, humidity, and sunlight in real time with automated drip irrigation.</p>
+        </div>
+
+        <div class="auth-hero-stats">
+          <div class="auth-stat">
+            <strong>6+</strong>
+            <span>Monitored Plants</span>
+          </div>
+          <div class="auth-stat">
+            <strong>24/7</strong>
+            <span>Live Telemetry</span>
+          </div>
+          <div class="auth-stat">
+            <strong>Auto</strong>
+            <span>Smart Pump</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-side">
+        <div class="auth-mode-tabs">
+          <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+          <button type="button" class="auth-tab" id="tabSignUp">Create Account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <h3>Welcome back</h3>
+          <p class="auth-sub">Sign in to access your smart greenhouse dashboard.</p>
+
+          <div class="auth-error" id="loginError" role="alert"></div>
+
+          <label class="auth-field">
+            <span>Email Address</span>
+            <input type="email" id="loginEmail" placeholder="admin@florapulse.io" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+
+          <div class="auth-row">
+            <label class="remember-check">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="auth-link" id="fillDemoBtn">Use Demo Account</button>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">Sign In to Dashboard</button>
+
+          <div class="demo-creds">
+            <span>Demo login:</span>
+            <code>admin@florapulse.io</code> / <code>plant123</code>
+          </div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form hidden" autocomplete="on">
+          <h3>Create your garden account</h3>
+          <p class="auth-sub">Register a local profile to manage plants and rules.</p>
+
+          <div class="auth-error" id="signupError" role="alert"></div>
+
+          <label class="auth-field">
+            <span>Full Name</span>
+            <input type="text" id="signupName" placeholder="e.g. Aarav Sharma" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Email Address</span>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+
+          <button type="submit" class="auth-submit-btn">Create Account &amp; Enter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOUT CONFIRMATION PAGE -->
+  <div class="auth-screen hidden" id="logoutScreen">
+    <div class="logout-card">
+      <div class="logout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <h2>You've been <span class="serif-accent-dark">logged out</span></h2>
+      <p class="logout-desc">
+        Your session for <strong id="logoutUserEmail">admin@florapulse.io</strong> ended safely.
+        Automated plant monitoring continues in the background.
+      </p>
+      <div class="logout-meta" id="logoutMetaText">Signed out just now</div>
+      <div class="logout-actions">
+        <button type="button" class="auth-submit-btn" id="signInAgainBtn">Sign In Again</button>
+        <button type="button" class="secondary-btn" id="createAnotherBtn">Create New Account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 31C18 31 18 19 29 9C19 9 9 13 8 24C12 24 15.5 22 18 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 31C18 25 14 19 7 15C7 22 11 28 18 31Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">FloraPulse</span>
+          <span class="brand-sub">Smart Plant IoT</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="plants">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22v-9"/><path d="M12 13C12 7 17 3 21 3c0 5-3 10-9 10Z"/><path d="M12 15C12 10 8 7 3 7c0 4.5 3.5 8 9 8Z"/></svg>
+          <span>My Plants</span>
+          <span class="nav-badge" id="navPlantCount">6</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="automation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          <span>Automation</span>
+        </button>
+        <button class="nav-item" data-view="hardware">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          <span>IoT &amp; API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="device-status">
+          <span class="pulse-dot online" id="sidebarDot"></span>
+          <div>
+            <div class="device-title">ESP32 Node #01</div>
+            <div class="device-meta" id="connectionModeLabel">Checking API…</div>
+          </div>
+        </div>
+        <div class="device-metrics">
+          <div>
+            <span class="label">Battery</span>
+            <strong id="sidebarBattery">92%</strong>
+          </div>
+          <div>
+            <span class="label">Wi-Fi</span>
+            <strong id="sidebarSignal">-56 dBm</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatarInitials">FP</div>
+        <div class="user-meta">
+          <div class="user-name" id="sidebarUserName">Garden Admin</div>
+          <div class="user-email" id="sidebarUserEmail">admin@florapulse.io</div>
+        </div>
+        <button class="icon-btn logout-mini-btn" id="sidebarLogoutBtn" title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="true" title="Toggle sidebar menu">
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Greenhouse Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Live telemetry from your smart garden sensors</p>
+            <div class="live-clock-bar" id="liveClockBar"></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="scenario-control" title="Simulate sensor conditions for demo">
+            <label for="scenarioSelect" class="sr-only">Simulation Scenario</label>
+            <select id="scenarioSelect" class="pill-select">
+              <option value="normal">Scenario: Normal</option>
+              <option value="dry">Scenario: Dry Spell</option>
+              <option value="heat">Scenario: Heat Wave</option>
+              <option value="rain">Scenario: Fresh Water</option>
+            </select>
+          </div>
+
+          <button class="pill-btn" id="streamToggle" title="Pause or resume live updates">
+            <span class="pulse-dot online" id="streamDot"></span>
+            <span id="streamLabel">Live</span>
+          </button>
+
+          <button class="icon-btn" id="notifyToggle" aria-label="Enable browser alerts" title="Enable real-time desktop/mobile alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+
+          <div class="theme-picker-wrap">
+            <button class="theme-picker-btn" id="themePickerBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Choose FloraPulse theme">
+              <span class="theme-active-dot" aria-hidden="true"></span>
+              <span id="themePickerLabel">Emerald</span>
+            </button>
+            <div class="theme-menu" id="themeMenu" role="menu" aria-label="Website Themes">
+              <div class="theme-menu-title">Website Themes</div>
+              <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+                <span class="theme-swatch emerald"></span>
+                <span>Botanical Emerald</span>
+              </button>
+              <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+                <span class="theme-swatch dark"></span>
+                <span>Dark Greenhouse</span>
+              </button>
+              <button type="button" class="theme-option" data-set-theme="terracotta" role="menuitem">
+                <span class="theme-swatch terracotta"></span>
+                <span>Warm Terracotta</span>
+              </button>
+              <button type="button" class="theme-option" data-set-theme="ocean" role="menuitem">
+                <span class="theme-swatch ocean"></span>
+                <span>Ocean Mist</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark greenhouse theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </button>
+
+          <button class="primary-btn" id="topAddPlantBtn" hidden style="display:none;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add Plant</span>
+          </button>
+
+          <button class="secondary-btn logout-top-btn" id="topLogoutBtn" title="Log out of FloraPulse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <main class="content">
+        <!-- OVERVIEW VIEW -->
+        <section class="view active" id="view-overview">
+          <!-- Hero Banner -->
+          <div class="hero-card">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="status-chip healthy" id="overallHealthChip">Garden Healthy</span>
+                <span class="hero-updated" id="lastUpdatedText">Updated just now</span>
+              </div>
+              <h2 class="hero-heading">Your plants are <span class="serif-accent" id="heroMood">thriving today</span>.</h2>
+              <p class="hero-desc" id="heroSummary">
+                Automated drip irrigation is monitoring 18 active plants across 4 indoor zones. 6 plants need watering soon.
+              </p>
+              <div class="hero-buttons">
+                <button class="hero-btn-primary" id="heroWaterBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  <span>Water Now</span>
+                </button>
+                <button class="hero-btn-ghost" data-goto="plants">
+                  <span>Inspect Garden</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="health-ring-wrap">
+                <svg class="health-ring" viewBox="0 0 140 140">
+                  <circle class="ring-bg" cx="70" cy="70" r="58"/>
+                  <circle class="ring-fill" id="heroHealthRing" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="36"/>
+                </svg>
+                <div class="health-ring-center">
+                  <span class="ring-score" id="heroHealthScore">90</span>
+                  <span class="ring-label">Health Index</span>
+                </div>
+              </div>
+              <div class="hero-mini-stats">
+                <div class="mini-stat clickable-stat" data-metric-detail="zones" role="button" tabindex="0" title="Click for zone details">
+                  <span>Active Zones</span>
+                  <strong>4</strong>
+                </div>
+                <div class="mini-stat clickable-stat" data-metric-detail="water" role="button" tabindex="0" title="Click for water usage details">
+                  <span>Water Saved</span>
+                  <strong id="heroWaterTotal">14.8 L</strong>
+                </div>
+                <div class="mini-stat clickable-stat" data-metric-detail="ph" role="button" tabindex="0" title="Click for soil pH details">
+                  <span>Soil pH</span>
+                  <strong id="heroPhVal">6.4</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Real-Time Simulation Bar -->
+          <section class="panel sim-bar" aria-label="Real-time simulation controls">
+            <div class="sim-bar-left">
+              <span class="sim-live-pill" id="simLivePill">
+                <span class="pulse-dot online" id="simPulseDot"></span>
+                <span id="simStatusLabel">Live Simulation Running</span>
+              </span>
+              <span class="sim-tick-meta">Tick #<strong id="simTickCount">0</strong> · <span id="simEvapRate">Evap: normal</span></span>
+            </div>
+            <div class="sim-bar-controls">
+              <div class="sim-speed-group" role="group" aria-label="Simulation speed">
+                <button type="button" class="sim-speed-btn active" data-sim-speed="3500">1x</button>
+                <button type="button" class="sim-speed-btn" data-sim-speed="1600">2x</button>
+                <button type="button" class="sim-speed-btn" data-sim-speed="700">5x</button>
+              </div>
+              <button type="button" class="sim-action-btn" id="simDayNightBtn" title="Toggle realistic 24h day/night light & temp cycle">☀️ Day Cycle: OFF</button>
+              <button type="button" class="sim-action-btn" id="simStepBtn" title="Advance simulation by 1 tick">+1 Tick</button>
+              <button type="button" class="sim-action-btn warn" id="simDroughtBtn" title="Drop moisture quickly to test auto-irrigation">Drop Moisture</button>
+              <button type="button" class="sim-action-btn" id="simRainBtn" title="Simulate a rain/fresh water boost">Add Rain</button>
+              <button type="button" class="sim-action-btn" id="simVoiceBtn" title="Voice quick command (e.g. water, rain, plants)">🎙 Voice</button>
+              <button type="button" class="sim-action-btn primary" id="simPlayPauseBtn">Pause</button>
+            </div>
+          </section>
+
+          <!-- Live Local Weather Card -->
+          <section class="panel weather-strip" aria-label="Local weather integration">
+            <div class="weather-info">
+              <div class="weather-icon" id="weatherIcon" aria-hidden="true">☀️</div>
+              <div>
+                <div class="weather-title">
+                  <strong id="weatherCity">Local Weather</strong>
+                  <span class="count-pill" id="weatherSourceBadge">Open-Meteo Live</span>
+                </div>
+                <p class="weather-tip" id="weatherTip">Enter your city or click Use GPS to pull live outdoor climate for real plant care tips.</p>
+              </div>
+            </div>
+            <div class="weather-metrics" id="weatherMetrics">
+              <div class="wm-item"><span>Outdoor</span><strong id="weatherTemp">—</strong></div>
+              <div class="wm-item"><span>Humidity</span><strong id="weatherHum">—</strong></div>
+              <div class="wm-item"><span>Wind</span><strong id="weatherWind">—</strong></div>
+            </div>
+            <form class="weather-search" id="weatherForm">
+              <select id="weatherDistrictSelect" aria-label="Select Karnataka district">
+                <option value="">All 31 Districts (Karnataka)</option>
+              </select>
+              <input type="text" id="weatherCityInput" placeholder="Or type city…" aria-label="City name" />
+              <button type="submit" class="secondary-btn">Check</button>
+              <button type="button" class="secondary-btn" id="weatherGpsBtn" title="Use device GPS">GPS</button>
+            </form>
+          </section>
+
+          <!-- KPI Sensor Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card moisture clickable-kpi" data-metric-detail="moisture" role="button" tabindex="0" aria-label="Soil Moisture details">
+              <div class="kpi-top">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <span class="kpi-badge" id="moistureBadge">Optimal</span>
+              </div>
+              <div class="kpi-label">Soil Moisture</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="valMoisture">54</span>
+                <span class="kpi-unit">%</span>
+              </div>
+              <div class="kpi-bar-track">
+                <div class="kpi-bar-fill" id="barMoisture" style="width:54%"></div>
+              </div>
+              <div class="kpi-foot"><span>Target: 40–75%</span><span class="kpi-click-cue">Details →</span></div>
+            </article>
+
+            <article class="kpi-card temp clickable-kpi" data-metric-detail="temperature" role="button" tabindex="0" aria-label="Temperature details">
+              <div class="kpi-top">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg>
+                </div>
+                <span class="kpi-badge" id="tempBadge">Ideal</span>
+              </div>
+              <div class="kpi-label">Temperature</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="valTemp">24.8</span>
+                <span class="kpi-unit">°C</span>
+              </div>
+              <div class="kpi-bar-track">
+                <div class="kpi-bar-fill" id="barTemp" style="width:56%"></div>
+              </div>
+              <div class="kpi-foot"><span>Ideal: 18–29°C</span><span class="kpi-click-cue">Details →</span></div>
+            </article>
+
+            <article class="kpi-card humidity clickable-kpi" data-metric-detail="humidity" role="button" tabindex="0" aria-label="Air Humidity details">
+              <div class="kpi-top">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2M12 17v4M16 19v2"/></svg>
+                </div>
+                <span class="kpi-badge" id="humidityBadge">Balanced</span>
+              </div>
+              <div class="kpi-label">Air Humidity</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="valHumidity">58</span>
+                <span class="kpi-unit">%</span>
+              </div>
+              <div class="kpi-bar-track">
+                <div class="kpi-bar-fill" id="barHumidity" style="width:58%"></div>
+              </div>
+              <div class="kpi-foot"><span>Ideal: 45–70%</span><span class="kpi-click-cue">Details →</span></div>
+            </article>
+
+            <article class="kpi-card light clickable-kpi" data-metric-detail="light" role="button" tabindex="0" aria-label="Sunlight Intensity details">
+              <div class="kpi-top">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </div>
+                <span class="kpi-badge" id="lightBadge">Bright</span>
+              </div>
+              <div class="kpi-label">Sunlight Intensity</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="valLight">860</span>
+                <span class="kpi-unit">lux</span>
+              </div>
+              <div class="kpi-bar-track">
+                <div class="kpi-bar-fill" id="barLight" style="width:54%"></div>
+              </div>
+              <div class="kpi-foot"><span>Indirect optimal</span><span class="kpi-click-cue">Details →</span></div>
+            </article>
+          </div>
+
+          <!-- Chart + Irrigation Control Row -->
+          <div class="grid-main-split">
+            <section class="panel chart-panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Live Telemetry History</h3>
+                  <p class="panel-sub">Last 24 hours of sensor readings</p>
+                </div>
+                <div class="segmented" id="chartMetricTabs">
+                  <button class="seg-btn active" data-metric="moisture">Moisture</button>
+                  <button class="seg-btn" data-metric="temperature">Temp</button>
+                  <button class="seg-btn" data-metric="humidity">Humidity</button>
+                  <button class="seg-btn" data-metric="light">Light</button>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="telemetryCanvas" aria-label="Sensor telemetry line chart"></canvas>
+                <div class="chart-tooltip" id="chartTooltip"></div>
+              </div>
+            </section>
+
+            <section class="panel pump-panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Smart Irrigation</h3>
+                  <p class="panel-sub">Relay water pump controller</p>
+                </div>
+                <span class="pump-state-pill" id="pumpStatePill">Standby</span>
+              </div>
+
+              <div class="pump-mode-switch">
+                <button class="mode-btn active" data-mode="auto" id="modeAutoBtn">Auto Mode</button>
+                <button class="mode-btn" data-mode="manual" id="modeManualBtn">Manual</button>
+              </div>
+
+              <div class="pump-action-wrap">
+                <button class="pump-trigger-btn" id="pumpTriggerBtn">
+                  <span class="water-ripple"></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  <span id="pumpBtnText">Start Watering</span>
+                </button>
+                <div class="watering-progress" id="wateringProgress">
+                  <div class="watering-progress-bar" id="wateringProgressBar"></div>
+                </div>
+              </div>
+
+              <div class="threshold-control">
+                <div class="threshold-head">
+                  <span>Auto-Water Threshold</span>
+                  <strong id="thresholdVal">35%</strong>
+                </div>
+                <input type="range" id="thresholdSlider" min="15" max="65" value="35" />
+                <div class="threshold-scale">
+                  <span>15% (Dry)</span>
+                  <span>65% (Moist)</span>
+                </div>
+              </div>
+
+              <div class="tank-gauge-card" id="tankGaugeCard">
+                <div class="tank-gauge-head">
+                  <span>💧 Water Reservoir Tank</span>
+                  <strong id="tankLevelVal">82%</strong>
+                </div>
+                <div class="tank-bar-track">
+                  <div class="tank-bar-fill" id="tankLevelBar" style="width:82%"></div>
+                </div>
+                <div class="tank-gauge-foot">
+                  <span id="tankStatusText">Ready (4.1 L remaining)</span>
+                  <button type="button" class="tank-refill-btn" id="refillTankBtn">Refill Tank</button>
+                </div>
+              </div>
+
+              <div class="pump-stats">
+                <div>
+                  <span class="label">Last Watered</span>
+                  <strong id="pumpLastWatered">6 hr ago</strong>
+                </div>
+                <div>
+                  <span class="label">Total Dispensed</span>
+                  <strong id="pumpTotalWater">14.8 L</strong>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Quick Plants + Today's Tasks + Activity Feed -->
+          <div class="grid-bottom-split">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Today's Watering Tasks</h3>
+                  <p class="panel-sub">Real schedule calculated from watering intervals</p>
+                </div>
+                <span class="count-pill" id="tasksDuePill">0 due</span>
+              </div>
+              <div class="tasks-list" id="wateringTasksList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Alerts &amp; Activity</h3>
+                  <p class="panel-sub">Automated system events</p>
+                </div>
+                <span class="count-pill" id="alertCountPill">4 events</span>
+              </div>
+              <div class="activity-list" id="activityFeed"></div>
+            </section>
+          </div>
+
+          <section class="panel overview-plants-panel" style="margin-top:20px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Monitored Plants by Watering Status</h3>
+                <p class="panel-sub">Separated clearly into plants that need water and plants that don't</p>
+              </div>
+              <button class="text-btn" data-goto="plants">View All Plants →</button>
+            </div>
+            <div class="water-split-blocks" id="overviewPlantsGrid"></div>
+          </section>
+        </section>
+
+        <!-- PLANTS VIEW -->
+        <section class="view" id="view-plants">
+          <div class="view-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="plantSearchInput" placeholder="Search plant name or location…" />
+            </div>
+            <div class="filter-pills" id="plantFilterPills">
+              <button class="filter-pill active" data-filter="all">All <span class="filter-count" id="countAll">0</span></button>
+              <button class="filter-pill" data-filter="Needs Water">Needs Water <span class="filter-count" id="countNeedsWater">0</span></button>
+              <button class="filter-pill" data-filter="Optimal">Optimal <span class="filter-count" id="countOptimal">0</span></button>
+              <button class="filter-pill" data-filter="Thriving">Thriving <span class="filter-count" id="countThriving">0</span></button>
+              <button class="filter-pill" data-filter="Overwatered">Overwatered <span class="filter-count" id="countOverwatered">0</span></button>
+            </div>
+            <div class="toolbar-btns" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button class="secondary-btn" id="scanAllSensorsBtn" style="white-space:nowrap;">📡 Scan All Sensors</button>
+              <button class="secondary-btn" id="openDiagnoseBtn" style="white-space:nowrap;">🩺 Diagnose Stress</button>
+              <button class="secondary-btn" id="waterAllThirstyBtn" style="white-space:nowrap;">Water All Thirsty</button>
+              <button class="primary-btn" id="plantsAddPlantBtn" style="white-space:nowrap;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add Plant</span>
+              </button>
+            </div>
+          </div>
+          <div class="plants-blocks-wrap" id="fullPlantsGrid"></div>
+        </section>
+
+        <!-- ANALYTICS VIEW -->
+        <section class="view" id="view-analytics">
+          <div class="view-toolbar">
+            <div>
+              <h2 class="section-heading">Environmental Analytics</h2>
+              <p class="panel-sub">Compare moisture, temperature, and humidity trends for your mini project report</p>
+            </div>
+            <div class="toolbar-btns">
+              <button class="secondary-btn" id="exportCsvBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="secondary-btn" id="backupJsonBtn">Backup JSON</button>
+              <label class="secondary-btn" style="cursor:pointer;">
+                Restore Backup
+                <input type="file" id="restoreJsonInput" accept="application/json,.json" hidden />
+              </label>
+              <button class="primary-btn" id="printReportBtn" type="button">Print / PDF Report</button>
+              <button class="secondary-btn" id="resetDemoBtn">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <div class="analytics-summary-grid" id="analyticsSummary"></div>
+
+          <div class="grid-main-split analytics-charts">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Moisture vs. Humidity Trend</h3>
+                  <p class="panel-sub">Dual-axis 24-hour comparison</p>
+                </div>
+                <div class="chart-legend">
+                  <span><i class="dot moisture-dot"></i>Moisture %</span>
+                  <span><i class="dot humidity-dot"></i>Humidity %</span>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="comparisonCanvas"></canvas>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Plant Health Breakdown</h3>
+                  <p class="panel-sub">Score computed from moisture &amp; climate</p>
+                </div>
+              </div>
+              <div class="health-bars-list" id="healthBreakdownList"></div>
+            </section>
+          </div>
+
+          <section class="panel zone-compare-panel" style="margin-top:20px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Zone-by-Zone Comparison</h3>
+                <p class="panel-sub">Live average moisture, health &amp; watering status across Zone A–D</p>
+              </div>
+              <span class="status-chip healthy">4 Active Zones</span>
+            </div>
+            <div class="zone-compare-grid" id="zoneCompareGrid"></div>
+          </section>
+
+          <section class="panel calc-panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Smart Watering Calculator</h3>
+                <p class="panel-sub">Estimate exact water volume and frequency for real indoor plants</p>
+              </div>
+              <span class="status-chip healthy">Practical Guide</span>
+            </div>
+            <div class="calc-grid">
+              <label>Plant Type
+                <select id="calcType">
+                  <option value="tropical">Tropical Foliage (Monstera, Peace Lily)</option>
+                  <option value="herb">Herbs &amp; Edibles (Basil, Mint)</option>
+                  <option value="succulent">Succulent / Cactus (Aloe, Snake Plant)</option>
+                  <option value="flowering">Flowering Indoor Plant</option>
+                </select>
+              </label>
+              <label>Pot Size
+                <select id="calcPot">
+                  <option value="small">Small (4–6 inch)</option>
+                  <option value="medium" selected>Medium (7–10 inch)</option>
+                  <option value="large">Large (12+ inch)</option>
+                </select>
+              </label>
+              <label>Room Temperature (°C)
+                <input type="number" id="calcTemp" min="10" max="42" value="25" />
+              </label>
+              <div class="calc-result" id="calcResult">
+                <span class="calc-label">Recommended Water</span>
+                <strong id="calcAmount">320 mL</strong>
+                <small id="calcFreq">Every 4 days</small>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- AUTOMATION VIEW -->
+        <section class="view" id="view-automation">
+          <div class="view-toolbar">
+            <div>
+              <h2 class="section-heading">Smart Automation Rules</h2>
+              <p class="panel-sub">Configure conditional triggers for pumps, alerts, and notifications</p>
+            </div>
+            <button class="primary-btn" id="openRuleModalBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              New Rule
+            </button>
+          </div>
+
+          <div class="rules-blocks-wrap" id="rulesGrid"></div>
+        </section>
+
+        <!-- HARDWARE & API VIEW -->
+        <section class="view" id="view-hardware">
+          <div class="view-toolbar">
+            <div>
+              <h2 class="section-heading">ESP32 Hardware &amp; REST API</h2>
+              <p class="panel-sub">Interactive live circuit &amp; architecture diagram matching your ESP32-WROOM-32 setup</p>
+            </div>
+            <div class="toolbar-btns">
+              <button class="secondary-btn" id="hwAutoLoopBtn" type="button">
+                <span class="pulse-dot online" id="hwAutoLoopDot"></span>
+                <span id="hwAutoLoopLabel">Auto 5s Loop: ON</span>
+              </button>
+              <button class="primary-btn" id="hwSendNowBtn" type="button">Send JSON Now</button>
+              <button class="secondary-btn" id="copyCodeBtn" type="button">Copy ESP32 Sketch</button>
+            </div>
+          </div>
+
+          <!-- Interactive Live Hardware Architecture Diagram (Matches Uploaded Schematic) -->
+          <section class="panel hw-diagram-panel" aria-label="Live ESP32-WROOM-32 hardware architecture simulator">
+            <div class="hw-diagram-topbar">
+              <div class="hw-diagram-status">
+                <span class="hw-chip-live" id="hwLiveStatus"><i class="hw-dot"></i>Live Telemetry Active</span>
+                <span class="hw-cycle-meta">Cycle: <strong id="hwCountdown">5s</strong> · Packets sent: <strong id="hwPacketCount">0</strong></span>
+              </div>
+              <div class="hw-diagram-quick">
+                <button type="button" class="hw-preset-btn" id="hwPresetDry">Test Dry Soil (22%)</button>
+                <button type="button" class="hw-preset-btn" id="hwPresetNormal">Normal (54%)</button>
+                <button type="button" class="hw-preset-btn" id="hwPresetSun">Bright Sun (1680 lux)</button>
+              </div>
+            </div>
+
+            <div class="hw-board-stage" id="hwBoardStage">
+              <!-- Animated SVG Wiring Layer -->
+              <svg class="hw-wires-svg" id="hwWiresSvg" viewBox="0 0 1120 430" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <filter id="hwGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <marker id="arrSoil" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                    <path d="M0,1 L8,4.5 L0,8 Z" fill="#15803d" />
+                  </marker>
+                  <marker id="arrDht" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                    <path d="M0,1 L8,4.5 L0,8 Z" fill="#c2410c" />
+                  </marker>
+                  <marker id="arrLdr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                    <path d="M0,1 L8,4.5 L0,8 Z" fill="#a16207" />
+                  </marker>
+                  <marker id="arrWifi" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                    <path d="M0,1 L8,4.5 L0,8 Z" fill="#7c3aed" />
+                  </marker>
+                  <marker id="arrRelay" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                    <path d="M0,1 L8,4.5 L0,8 Z" fill="#0284c7" />
+                  </marker>
+                </defs>
+
+                <!-- Soil Sensor -> GPIO 34 -->
+                <path id="wireSoil" class="hw-wire hw-wire-soil" d="M 278 72 L 412 126" marker-end="url(#arrSoil)" />
+                <circle class="hw-pulse-dot" r="5" fill="#16a34a" filter="url(#hwGlow)">
+                  <animateMotion dur="2.1s" repeatCount="indefinite" path="M 278 72 L 412 126" />
+                </circle>
+
+                <!-- DHT22 -> GPIO 4 -->
+                <path id="wireDht" class="hw-wire hw-wire-dht" d="M 278 215 L 412 215" marker-end="url(#arrDht)" />
+                <circle class="hw-pulse-dot" r="5" fill="#ea580c" filter="url(#hwGlow)">
+                  <animateMotion dur="2.3s" repeatCount="indefinite" begin="0.4s" path="M 278 215 L 412 215" />
+                </circle>
+
+                <!-- LDR -> GPIO 35 -->
+                <path id="wireLdr" class="hw-wire hw-wire-ldr" d="M 278 358 L 412 304" marker-end="url(#arrLdr)" />
+                <circle class="hw-pulse-dot" r="5" fill="#ca8a04" filter="url(#hwGlow)">
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.8s" path="M 278 358 L 412 304" />
+                </circle>
+
+                <!-- ESP32 -> Wi-Fi JSON -> FloraPulse Backend -->
+                <path id="wireWifi" class="hw-wire hw-wire-wifi" d="M 692 146 L 826 112" marker-end="url(#arrWifi)" />
+                <text x="756" y="114" text-anchor="middle" class="hw-wire-label hw-label-wifi">Wi-Fi JSON</text>
+                <circle id="pulseWifi" class="hw-pulse-dot hw-pulse-wifi" r="5.5" fill="#8b5cf6" filter="url(#hwGlow)">
+                  <animateMotion dur="1.7s" repeatCount="indefinite" path="M 692 146 L 826 112" />
+                </circle>
+
+                <!-- ESP32 -> GPIO 26 -> 5V Relay + Mini Water Pump -->
+                <path id="wireRelay" class="hw-wire hw-wire-relay" d="M 692 292 L 826 322" marker-end="url(#arrRelay)" />
+                <text x="758" y="294" text-anchor="middle" class="hw-wire-label hw-label-relay">GPIO 26</text>
+                <circle id="pulseRelay" class="hw-pulse-dot hw-pulse-relay" r="5.5" fill="#0ea5e9" filter="url(#hwGlow)">
+                  <animateMotion dur="1.4s" repeatCount="indefinite" path="M 692 292 L 826 322" />
+                </circle>
+              </svg>
+
+              <!-- LEFT COLUMN: 3 Real-Time Sensors -->
+              <div class="hw-col hw-col-left">
+                <!-- Capacitive Soil Sensor -->
+                <div class="hw-node hw-node-soil hw-clickable" data-hw-inspect="soil" role="button" tabindex="0" aria-label="Inspect Capacitive Soil Sensor">
+                  <div class="hw-node-head">
+                    <strong>Capacitive Soil Sensor</strong>
+                    <span class="hw-pin-badge soil">GPIO 34</span>
+                  </div>
+                  <div class="hw-node-meta">Analog Out → GPIO 34</div>
+                  <div class="hw-node-meta">Measures Moisture (0–100%)</div>
+                  <div class="hw-live-row">
+                    <span class="hw-live-val" id="hwSoilVal">54%</span>
+                    <span class="hw-adc-val" id="hwSoilAdc">ADC: 2228</span>
+                  </div>
+                  <input type="range" class="hw-slider soil" id="hwSoilSlider" min="0" max="100" value="54" aria-label="Simulate soil moisture sensor" />
+                  <div class="hw-click-hint">Click to inspect &amp; simulate →</div>
+                </div>
+
+                <!-- DHT22 Sensor -->
+                <div class="hw-node hw-node-dht hw-clickable" data-hw-inspect="dht" role="button" tabindex="0" aria-label="Inspect DHT22 Sensor">
+                  <div class="hw-node-head">
+                    <strong>DHT22 Sensor</strong>
+                    <span class="hw-pin-badge dht">GPIO 4</span>
+                  </div>
+                  <div class="hw-node-meta">Digital Out → GPIO 4</div>
+                  <div class="hw-node-meta">Temp (°C) &amp; Humidity (%)</div>
+                  <div class="hw-live-row">
+                    <span class="hw-live-val" id="hwTempVal">24.8°C</span>
+                    <span class="hw-live-val secondary" id="hwHumVal">58% RH</span>
+                  </div>
+                  <div class="hw-dual-sliders">
+                    <label>T <input type="range" class="hw-slider dht" id="hwTempSlider" min="10" max="45" step="0.5" value="24.8" aria-label="Simulate DHT22 temperature" /></label>
+                    <label>H <input type="range" class="hw-slider dht" id="hwHumSlider" min="15" max="95" value="58" aria-label="Simulate DHT22 humidity" /></label>
+                  </div>
+                  <div class="hw-click-hint">Click to inspect &amp; simulate →</div>
+                </div>
+
+                <!-- LDR Light Sensor -->
+                <div class="hw-node hw-node-ldr hw-clickable" data-hw-inspect="ldr" role="button" tabindex="0" aria-label="Inspect LDR Light Sensor">
+                  <div class="hw-node-head">
+                    <strong>LDR Light Sensor</strong>
+                    <span class="hw-pin-badge ldr">GPIO 35</span>
+                  </div>
+                  <div class="hw-node-meta">Voltage Div → GPIO 35</div>
+                  <div class="hw-node-meta">Ambient Sunlight (lux)</div>
+                  <div class="hw-live-row">
+                    <span class="hw-live-val" id="hwLightVal">860 lux</span>
+                    <span class="hw-adc-val" id="hwLightAdc">ADC: 1761</span>
+                  </div>
+                  <input type="range" class="hw-slider ldr" id="hwLightSlider" min="0" max="2000" step="10" value="860" aria-label="Simulate LDR sunlight sensor" />
+                  <div class="hw-click-hint">Click to inspect &amp; simulate →</div>
+                </div>
+              </div>
+
+              <!-- CENTER: ESP32-WROOM-32 Board -->
+              <div class="hw-col hw-col-center">
+                <div class="hw-esp32-board hw-clickable" id="hwEsp32Board" data-hw-inspect="esp32" role="button" tabindex="0" aria-label="Inspect ESP32-WROOM-32 Microcontroller">
+                  <div class="hw-pcb-leds">
+                    <span class="hw-led-item"><i class="hw-led pwr"></i>PWR</span>
+                    <span class="hw-led-item"><i class="hw-led tx" id="hwTxLed"></i>TX</span>
+                    <span class="hw-led-item"><i class="hw-led relay" id="hwRelayLed"></i>IO26</span>
+                  </div>
+                  <div class="hw-rf-shield">
+                    <span class="hw-rf-text">ESP32-WROOM-32</span>
+                    <span class="hw-rf-sub">Microcontroller + Wi-Fi</span>
+                  </div>
+                  <div class="hw-esp32-specs">
+                    <div>ADC 12-bit · HTTPClient</div>
+                    <div>Reads Sensors every 5 s</div>
+                    <div>Posts JSON Telemetry</div>
+                  </div>
+                  <div class="hw-cycle-track">
+                    <div class="hw-cycle-fill" id="hwCycleFill"></div>
+                  </div>
+                  <div class="hw-esp32-gpio">
+                    <span>GPIO 26 → Relay Control</span>
+                    <strong id="hwGpio26State">LOW</strong>
+                  </div>
+                  <div class="hw-wifi-row">
+                    <span id="hwWifiStrength">Wi-Fi: -56 dBm</span>
+                    <span id="hwLastPostTime">Ready</span>
+                  </div>
+                  <div class="hw-click-hint dark">Click for Serial Monitor &amp; Pinout →</div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: Backend + 5V Relay & Mini Water Pump -->
+              <div class="hw-col hw-col-right">
+                <!-- FloraPulse Backend -->
+                <div class="hw-node hw-node-backend hw-clickable" id="hwBackendNode" data-hw-inspect="backend" role="button" tabindex="0" aria-label="Inspect FloraPulse Backend API">
+                  <div class="hw-node-head">
+                    <strong>FloraPulse Backend</strong>
+                    <span class="hw-http-badge" id="hwHttpBadge">200 OK</span>
+                  </div>
+                  <div class="hw-node-meta">Node.js REST API (Port 3000)</div>
+                  <div class="hw-node-endpoint">POST /api/ingest</div>
+                  <div class="hw-node-meta">Updates data.json &amp; Dashboard</div>
+                  <div class="hw-backend-foot">
+                    <span id="hwBackendConn">Checking…</span>
+                    <span id="hwBackendTime">—</span>
+                  </div>
+                  <div class="hw-click-hint">Click to view live HTTP log →</div>
+                </div>
+
+                <!-- 5V Relay + Mini Water Pump -->
+                <div class="hw-node hw-node-relay hw-clickable" id="hwRelayNode" data-hw-inspect="relay" role="button" tabindex="0" aria-label="Inspect 5V Relay and Mini Water Pump">
+                  <div class="hw-node-head">
+                    <strong>5V Relay + Mini Water Pump</strong>
+                    <span class="hw-relay-badge off" id="hwRelayBadge">OFF</span>
+                  </div>
+                  <div class="hw-node-meta">Triggered when moisture &lt; threshold</div>
+                  <div class="hw-node-meta">External 5V DC Supply + Flyback Diode</div>
+                  <div class="hw-pump-visual">
+                    <div class="hw-pump-rotor" id="hwPumpRotor" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3v9l6 3M12 12l-6 3"/>
+                      </svg>
+                    </div>
+                    <div class="hw-pump-readout">
+                      <strong id="hwRelayRuleText">54% ≥ 35% · Standby</strong>
+                      <small id="hwPumpStatusSub">Auto trigger armed</small>
+                    </div>
+                  </div>
+                  <button type="button" class="hw-relay-btn" id="hwTogglePumpBtn">Trigger Relay Pump</button>
+                  <div class="hw-click-hint">Click to inspect circuit &amp; test →</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="hardware-arch-grid">
+            <div class="arch-card">
+              <span class="arch-step">01 · Sensors</span>
+              <h4>Input Layer</h4>
+              <ul>
+                <li>Capacitive Soil Moisture Sensor (v1.2)</li>
+                <li>DHT22 Temperature &amp; Humidity Sensor</li>
+                <li>LDR / BH1750 Ambient Light Sensor</li>
+              </ul>
+            </div>
+            <div class="arch-card">
+              <span class="arch-step">02 · Controller</span>
+              <h4>Processing &amp; Wi-Fi</h4>
+              <ul>
+                <li>ESP32 DevKit V1 (Wi-Fi + ADC)</li>
+                <li>5V Relay Module + Mini Water Pump</li>
+                <li>HTTP POST every 5s to <code>/api/ingest</code></li>
+              </ul>
+            </div>
+            <div class="arch-card">
+              <span class="arch-step">03 · Web App</span>
+              <h4>FloraPulse Dashboard</h4>
+              <ul>
+                <li>Node.js REST API + JSON persistence</li>
+                <li>Real-time charts, alerts &amp; plant health</li>
+                <li>Remote auto/manual irrigation control</li>
+              </ul>
+            </div>
+          </div>
+
+          <section class="panel sensor-live-panel" id="sensorLivePanel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Soil Moisture Sensor Detection</h3>
+                <p class="panel-sub">Read real soil moisture via <strong>ESP32 Wi-Fi</strong> (<code>POST /api/ingest</code>) or plug an <strong>Arduino / ESP32 USB</strong> cable directly into Chrome/Edge</p>
+              </div>
+              <span class="status-chip" id="sensorSourceBadge">Mode: Auto</span>
+            </div>
+
+            <div class="sensor-live-grid">
+              <div class="sensor-control-card">
+                <div class="sensor-card-label">Detection Source</div>
+                <div class="sensor-mode-switch" role="group" aria-label="Soil sensor data source">
+                  <button type="button" class="mode-btn active" data-sensor-mode="auto" id="sensorModeAutoBtn">Auto</button>
+                  <button type="button" class="mode-btn" data-sensor-mode="sensor" id="sensorModeHardwareBtn">Live Sensor</button>
+                  <button type="button" class="mode-btn" data-sensor-mode="simulation" id="sensorModeSimBtn">Simulation</button>
+                </div>
+                <p class="sensor-helper" id="sensorModeHelp">Automatically pauses simulation when real ESP32 or USB sensor readings arrive.</p>
+
+                <div class="sensor-usb-row">
+                  <button type="button" class="primary-btn" id="connectSerialBtn">Connect USB Sensor</button>
+                  <button type="button" class="secondary-btn" id="disconnectSerialBtn" style="display:none;">Disconnect USB</button>
+                  <span class="sensor-usb-status" id="usbSerialStatus">USB Disconnected</span>
+                </div>
+                <div class="hw-terminal sensor-serial-log" id="usbSerialLog">Waiting for USB Serial or ESP32 Wi-Fi packet…
+Supported formats: {"moisture":48,"rawAdc":2340} | MOISTURE:48 | ADC:2340 | 2340</div>
+              </div>
+
+              <div class="sensor-control-card">
+                <div class="sensor-card-label">ADC Sensor Calibration</div>
+                <div class="sensor-calib-presets">
+                  <button type="button" class="preset-chip" data-dry="3200" data-wet="1400" id="presetEsp32Btn">ESP32 Capacitive (3200/1400)</button>
+                  <button type="button" class="preset-chip" data-dry="850" data-wet="350" id="presetArduinoBtn">Arduino FC-28 (850/350)</button>
+                </div>
+                <div class="sensor-calib-inputs">
+                  <label>Dry Value (ADC in air)
+                    <input type="number" id="calibDryAdc" min="0" max="4095" value="3200" />
+                  </label>
+                  <label>Wet Value (ADC in water)
+                    <input type="number" id="calibWetAdc" min="0" max="4095" value="1400" />
+                  </label>
+                  <label>Target Plant (optional)
+                    <select id="sensorTargetPlant">
+                      <option value="">All / Global Soil Sensor</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="sensor-calib-footer">
+                  <div class="sensor-live-readout">
+                    <span>Last ADC: <strong id="sensorLastAdc">--</strong></span>
+                    <span>Calibrated: <strong id="sensorLastPct">--%</strong></span>
+                  </div>
+                  <button type="button" class="secondary-btn" id="saveSensorCalibBtn">Save Calibration</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel manual-ingest-panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Log Real Sensor Reading</h3>
+                <p class="panel-sub">Enter a calibrated moisture % or raw sensor ADC value from a physical probe — updates charts, alerts &amp; auto-pump immediately</p>
+              </div>
+              <span class="status-chip healthy">POST /api/ingest</span>
+            </div>
+            <form id="manualIngestForm" class="ingest-form">
+              <label>Soil Moisture (%)
+                <input type="number" name="moisture" min="0" max="100" value="48" />
+              </label>
+              <label>Raw ADC (optional)
+                <input type="number" name="rawAdc" min="0" max="4095" placeholder="e.g. 2340" />
+              </label>
+              <label>Temperature (°C)
+                <input type="number" name="temperature" step="0.1" min="-10" max="60" value="25.2" required />
+              </label>
+              <label>Humidity (%)
+                <input type="number" name="humidity" min="0" max="100" value="56" required />
+              </label>
+              <label>Light (lux)
+                <input type="number" name="light" min="0" max="50000" value="920" required />
+              </label>
+              <label>Soil pH
+                <input type="number" name="ph" step="0.1" min="0" max="14" value="6.4" />
+              </label>
+              <button type="submit" class="primary-btn ingest-submit">Record Reading</button>
+            </form>
+          </section>
+
+          <div class="grid-main-split hardware-bottom">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Live Sensor JSON Packet</h3>
+                  <p class="panel-sub">Payload format accepted by <code>POST /api/ingest</code></p>
+                </div>
+                <span class="status-chip healthy">REST Ready</span>
+              </div>
+              <pre class="code-box" id="liveJsonPreview"></pre>
+              <div class="endpoints-list">
+                <div class="endpoint-row"><span class="method get">GET</span><code>/api/state</code><span>Full dashboard snapshot</span></div>
+                <div class="endpoint-row"><span class="method get">GET</span><code>/api/telemetry</code><span>Current sensor &amp; pump readings</span></div>
+                <div class="endpoint-row"><span class="method post">POST</span><code>/api/ingest</code><span>Send real ESP32 readings</span></div>
+                <div class="endpoint-row"><span class="method post">POST</span><code>/api/pump</code><span>Start watering / switch mode</span></div>
+                <div class="endpoint-row"><span class="method post">POST</span><code>/api/plants</code><span>Add a new plant profile</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Sample ESP32 Arduino Sketch</h3>
+                  <p class="panel-sub">Upload via Arduino IDE to connect hardware</p>
+                </div>
+              </div>
+              <pre class="code-box" id="esp32CodeBlock">// FloraPulse ESP32 Telemetry Client
+#include &lt;WiFi.h&gt;
+#include &lt;HTTPClient.h&gt;
+#include "DHT.h"
+
+#define SOIL_PIN 34
+#define LDR_PIN  35
+#define DHT_PIN  4
+#define PUMP_PIN 26
+
+DHT dht(DHT_PIN, DHT22);
+const char* ssid = "YOUR_WIFI";
+const char* pass = "YOUR_PASSWORD";
+const char* apiUrl = "http://YOUR_PC_IP:3000/api/ingest";
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PUMP_PIN, OUTPUT);
+  dht.begin();
+  WiFi.begin(ssid, pass);
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+}
+
+void loop() {
+  int rawSoil = analogRead(SOIL_PIN);
+  int moisture = constrain(map(rawSoil, 3200, 1400, 0, 100), 0, 100);
+  float temp = dht.readTemperature();
+  float hum = dht.readHumidity();
+  int light = map(analogRead(LDR_PIN), 0, 4095, 0, 2000);
+
+  // Also print JSON over USB Serial (works with "Connect USB Sensor")
+  String payload = "{\"rawAdc\":" + String(rawSoil) +
+    ",\"moisture\":" + String(moisture) +
+    ",\"temperature\":" + String(temp, 1) +
+    ",\"humidity\":" + String(hum, 0) +
+    ",\"light\":" + String(light) +
+    ",\"source\":\"esp32-wifi\"}";
+  Serial.println(payload);
+
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+    http.begin(apiUrl);
+    http.addHeader("Content-Type", "application/json");
+    http.POST(payload);
+    http.end();
+  }
+  delay(3000);
+}</pre>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Plant Modal -->
+  <div class="modal-backdrop" id="addPlantModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Plant</h3>
+        <button class="icon-btn" data-close-modal="addPlantModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addPlantForm" class="modal-form">
+        <div class="form-row">
+          <label>Plant Name
+            <input type="text" name="name" placeholder="e.g. Lavender" required />
+          </label>
+          <label>Species / Subtitle
+            <input type="text" name="species" placeholder="e.g. Lavandula" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Location
+            <input type="text" name="location" placeholder="e.g. Balcony · West" />
+          </label>
+          <label>Zone
+            <select name="zone">
+              <option value="Zone A">Zone A</option>
+              <option value="Zone B">Zone B</option>
+              <option value="Zone C">Zone C</option>
+              <option value="Zone D">Zone D</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Initial Moisture (%)
+            <input type="number" name="moisture" min="5" max="95" value="55" />
+          </label>
+          <label>Min Threshold (%)
+            <input type="number" name="minMoisture" min="10" max="75" value="35" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Watering Interval (days)
+            <input type="number" name="wateringDays" min="1" max="30" value="4" />
+          </label>
+          <label>Plant Style / Photo Preset
+            <select name="icon">
+              <option value="monstera">Monstera</option>
+              <option value="snake">Snake Plant</option>
+              <option value="basil">Basil Herb</option>
+              <option value="fiddle">Fiddle Leaf</option>
+              <option value="lily">Peace Lily</option>
+              <option value="aloe">Aloe Vera</option>
+              <option value="pothos">Golden Pothos</option>
+              <option value="lavender">English Lavender</option>
+              <option value="rosemary">Rosemary</option>
+              <option value="fern">Boston Fern</option>
+              <option value="calathea">Calathea Orbifolia</option>
+              <option value="zz">ZZ Plant</option>
+              <option value="spider">Spider Plant</option>
+              <option value="areca">Areca Palm</option>
+              <option value="rubber">Rubber Plant</option>
+              <option value="jade">Jade Plant</option>
+              <option value="mint">Garden Mint</option>
+              <option value="orchid">Moth Orchid</option>
+            </select>
+          </label>
+        </div>
+        <div class="photo-upload-block">
+          <span class="upload-field-label">Upload Plant Picture</span>
+          <div class="photo-dropzone" id="plantPhotoDropzone">
+            <input type="file" id="plantPhotoFileInput" accept="image/*" hidden />
+            <div class="dropzone-empty" id="plantPhotoEmpty">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="m21 15-5-5L5 21"/>
+                </svg>
+              </div>
+              <div class="dropzone-copy">
+                <strong>Click to upload a photo</strong> or drag &amp; drop here
+                <span>JPG, PNG, or WebP · auto-optimized &amp; saved with your plant</span>
+              </div>
+            </div>
+            <div class="dropzone-preview hidden" id="plantPhotoPreviewWrap">
+              <img id="plantPhotoPreviewImg" src="" alt="Uploaded plant preview" />
+              <div class="dropzone-preview-meta">
+                <strong id="plantPhotoFileName">plant-photo.jpg</strong>
+                <span id="plantPhotoFileSize">Ready to save</span>
+                <div class="dropzone-preview-actions">
+                  <button type="button" class="mini-upload-btn" id="changePlantPhotoBtn">Change</button>
+                  <button type="button" class="mini-upload-btn danger" id="removePlantPhotoBtn">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label class="optional-url-label">Or paste image URL (optional)
+            <input type="url" name="photo" id="plantPhotoUrlInput" placeholder="https://... (leave blank to use uploaded photo or preset)" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" data-close-modal="addPlantModal">Cancel</button>
+          <button type="submit" class="primary-btn">Save Plant</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Rule Modal -->
+  <div class="modal-backdrop" id="addRuleModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create Automation Rule</h3>
+        <button class="icon-btn" data-close-modal="addRuleModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addRuleForm" class="modal-form">
+        <label>Rule Name
+          <input type="text" name="name" placeholder="e.g. Night Frost Alert" required />
+        </label>
+        <label>Trigger Condition
+          <input type="text" name="condition" placeholder="e.g. Temperature < 10°C" required />
+        </label>
+        <label>Action
+          <input type="text" name="action" placeholder="e.g. Send Urgent Notification" required />
+        </label>
+        <label>Category
+          <select name="category">
+            <option value="irrigation">Irrigation</option>
+            <option value="climate">Climate</option>
+            <option value="light">Lighting</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" data-close-modal="addRuleModal">Cancel</button>
+          <button type="submit" class="primary-btn">Create Rule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Plant Detail Modal -->
+  <div class="modal-backdrop" id="plantDetailModal" aria-hidden="true">
+    <div class="modal modal-detail" id="plantDetailContent"></div>
+  </div>
+
+  <!-- Sensor / Metric Detail Modal -->
+  <div class="modal-backdrop" id="metricDetailModal" aria-hidden="true">
+    <div class="modal modal-detail metric-detail-modal" id="metricDetailContent"></div>
+  </div>
+
+  <!-- Plant Stress / Disease Diagnosis Modal -->
+  <div class="modal-backdrop" id="diagnoseModal" aria-hidden="true">
+    <div class="modal modal-detail diagnose-modal">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;">🩺 Plant Stress &amp; Disease Checker</h3>
+          <p class="panel-sub" style="margin:2px 0 0;">Select the symptom you see to get instant causes &amp; fixes</p>
+        </div>
+        <button class="icon-btn" data-close-modal="diagnoseModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="symptom-chips" id="symptomChips">
+        <button type="button" class="symptom-chip active" data-symptom="yellow">Yellow Leaves</button>
+        <button type="button" class="symptom-chip" data-symptom="crispy">Brown / Crispy Tips</button>
+        <button type="button" class="symptom-chip" data-symptom="droop">Drooping / Wilting</button>
+        <button type="button" class="symptom-chip" data-symptom="spots">White Spots / Mold</button>
+        <button type="button" class="symptom-chip" data-symptom="slow">Slow / Leggy Growth</button>
+        <button type="button" class="symptom-chip" data-symptom="soft">Soft / Mushy Stems</button>
+      </div>
+      <div class="diagnosis-result" id="diagnosisResult"></div>
+    </div>
+  </div>
+
+  <!-- Hardware Component Inspector & Live Simulator Modal -->
+  <div class="modal-backdrop" id="hwInspectorModal" aria-hidden="true">
+    <div class="modal modal-detail hw-inspector-modal" id="hwInspectorContent"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
