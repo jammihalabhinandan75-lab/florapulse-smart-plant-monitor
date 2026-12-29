@@ -1968,7 +1968,9 @@
   }
 
   function closeModal(id) {
+    if (!id) return;
     const el = document.getElementById(id);
+    if (!el) return;
     el.classList.remove("open");
     el.setAttribute("aria-hidden", "true");
   }
@@ -2736,14 +2738,27 @@
       });
     }
 
-    document.getElementById("sidebarClose").addEventListener("click", () => {
-      sidebarEl.classList.remove("open");
-      backdropEl.classList.remove("open");
-      if (menuToggleBtn) {
-        menuToggleBtn.classList.remove("is-active");
-        menuToggleBtn.setAttribute("aria-expanded", "false");
-      }
-    });
+    const sidebarCloseBtn = document.getElementById("sidebarClose");
+    if (sidebarCloseBtn) {
+      sidebarCloseBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.innerWidth <= 860) {
+          sidebarEl.classList.remove("open");
+          backdropEl.classList.remove("open");
+        } else if (appShellEl) {
+          appShellEl.classList.add("sidebar-collapsed");
+          setTimeout(() => {
+            drawTelemetryChart();
+            drawComparisonChart();
+          }, 300);
+        }
+        if (menuToggleBtn) {
+          menuToggleBtn.classList.remove("is-active");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
     backdropEl.addEventListener("click", () => {
       sidebarEl.classList.remove("open");
       backdropEl.classList.remove("open");
@@ -3116,12 +3131,31 @@
     document.getElementById("topAddPlantBtn").addEventListener("click", () => openModal("addPlantModal"));
     document.getElementById("openRuleModalBtn").addEventListener("click", () => openModal("addRuleModal"));
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id));
+      if (sidebarEl && sidebarEl.classList.contains("open")) {
+        sidebarEl.classList.remove("open");
+        if (backdropEl) backdropEl.classList.remove("open");
+        if (menuToggleBtn) {
+          menuToggleBtn.classList.remove("is-active");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+    });
+
     document.addEventListener("click", async (e) => {
       const closeBtn = e.target.closest("[data-close-modal]");
-      if (closeBtn) closeModal(closeBtn.dataset.closeModal);
+      if (closeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal(closeBtn.dataset.closeModal);
+        return;
+      }
 
       if (e.target.classList.contains("modal-backdrop")) {
-        e.target.classList.remove("open");
+        closeModal(e.target.id);
+        return;
       }
 
       const inspectEl = e.target.closest("[data-inspect]");
